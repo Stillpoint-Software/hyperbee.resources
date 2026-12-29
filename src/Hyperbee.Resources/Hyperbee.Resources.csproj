@@ -6,15 +6,15 @@
     <IsPackable>true</IsPackable>
     <Authors>Stillpoint Software, Inc.</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageTags>resources;NET;embedded resources</PackageTags>
+    <PackageTags>embedded-resources;resources;manifest-resources;dependency-injection;templates;sql-scripts;dotnet</PackageTags>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/Stillpoint-Software/Hyperbee.Resources/</PackageProjectUrl>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageProjectUrl>https://stillpoint-software.github.io/hyperbee.resources/</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageId>Hyperbee.Resources</PackageId>
     <Copyright>Stillpoint Software, Inc.</Copyright>
     <Title>Hyperbee Resources</Title>
     <Description>
-      Provides a dependency injection pattern for embedded resources.
+      Read embedded resource files in .NET by short name, through dependency injection or a static helper. Supports subfolders and streams.
     </Description>
     <RepositoryUrl>https://github.com/Stillpoint-Software/Hyperbee.Resources</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
