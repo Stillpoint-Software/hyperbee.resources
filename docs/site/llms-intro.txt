@@ -1,0 +1,13 @@
+# Hyperbee.Resources
+
+> Reads embedded resource files in .NET by short name, through dependency injection or a static helper. MIT licensed. Targets net11.0, net10.0, and netstandard2.1.
+
+- Install: `dotnet add package Hyperbee.Resources`
+- Embed files with `<EmbeddedResource Include="Templates\**\*.txt" />`.
+- Add a locator class in the same folder: `public class TemplateLocator : IResourceLocator { public string Namespace => typeof( TemplateLocator ).Namespace!; }`. It must be in the same assembly as the files.
+- Read without dependency injection: `ResourceHelper.GetResource<TemplateLocator>( "welcome.txt" )`.
+- Register with both types: `services.AddSingleton<IResourceProvider<TemplateLocator>, ResourceProvider<TemplateLocator>>()`. Then inject `IResourceProvider<TemplateLocator>` and call `GetResource( "welcome.txt" )` or `GetResourceStream( "welcome.txt" )`.
+- Use `/` for subfolders: `GetResource( "email/subject.txt" )`.
+- A missing resource throws `FileNotFoundException`.
+- Avoid dashes, spaces, and a leading digit in file names. The library replaces them with `_`, but .NET keeps them, so the file isn't found. Set `LogicalName` on the `EmbeddedResource` if you can't rename the file.
+- Prefer `IStringLocalizer` or `.resx` files for translated text, and `ManifestEmbeddedFileProvider` when you need an `IFileProvider` or directory listings.
